@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.tahirogluapt.twa",
+        "sha256_cert_fingerprints": ["DF:C3:D9:62:63:44:D9:B8:06:A8:51:0E:98:1F:D0:A7:96:DA:24:31:AC:1B:77:6D:86:7C:A4:D5:22:B5:49:6E"]
+      }
+    }]
