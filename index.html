@@ -1,55 +1,95 @@
 <!DOCTYPE html>
+
 <html lang="tr">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
 <meta name="theme-color" content="#1e3a8a">
+
 <meta name="mobile-web-app-capable" content="yes">
+
 <meta name="apple-mobile-web-app-capable" content="yes">
+
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <meta name="apple-mobile-web-app-title" content="Tahiroğlu Apt.">
+
 <title>Tahiroğlu Apt. - Bulut Apartman Yönetim Sistemi</title>
-<script>
-  (function() {
-    var s = document.createElement('script');
-    s.src = 'https://sheetjs.com';
-    document.head.appendChild(s);
-  })();
-</script>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+
 <style>
+
   :root {
+
     --primary: #1e3a8a; --primary-light: #2563eb; --bg: #f1f5f9; --card: #ffffff;
+
     --text: #0f172a; --muted: #64748b; --border: #cbd5e1;
+
     --success: #15803d; --success-bg: #dcfce7; --danger: #b91c1c; --danger-bg: #fee2e2;
+
     --warn: #b45309; --warn-bg: #fef3c7;
+
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+
   html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+
   #auth-screen { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); }
+
   .auth-box { background: #fff; padding: 32px; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2); }
+
   .auth-box h1 { font-size: 20px; color: var(--primary); margin-bottom: 6px; text-align: center; }
+
   .auth-box p { color: var(--muted); font-size: 13px; text-align: center; margin-bottom: 20px; }
+
   header { background: var(--primary); color: #fff; padding: calc(10px + env(safe-area-inset-top, 0px)) 20px 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+
   header h1 { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+
   .user-bar { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+
   .role-pill { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+
   nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 16px; display: flex; overflow-x: auto; gap: 4px; position: sticky; top: 52px; z-index: 90; }
+
   nav button { background: none; border: none; border-bottom: 3px solid transparent; padding: 12px 15px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+
   nav button:hover { color: var(--primary); }
+
   nav button.active { color: var(--primary); border-bottom-color: var(--primary); }
+
   .sub-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; background: #e2e8f0; padding: 6px; border-radius: 9px; }
+
   .sub-btn { background: transparent; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #475569; cursor: pointer; transition: all 0.15s; }
+
   .sub-btn:hover { color: var(--primary); background: rgba(255,255,255,0.5); }
+
   .sub-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
   .sub-panel { display: none; }
+
   .sub-panel.active { display: block; }
+
   main { max-width: 1440px; margin: 20px auto; padding: 0 16px; }
+
   .tab-panel { display: none; }
+
   .tab-panel.active { display: block; }
+
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+
   .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+
   .card-header h2 { font-size: 16px; color: var(--primary); }
+
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
   .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
 
   .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
@@ -68,26 +108,40 @@
 
   .btn { padding: 9px 16px; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
   .btn-primary { background: var(--primary-light); color: #fff; }
 
-  .btn-primary:hover { background: var(--primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary); }
 
   .btn-success { background: var(--success); color: #fff; }
 
   .btn-danger { background: var(--danger); color: #fff; }
+
   .btn-warn { background: var(--warn); color: #fff; }
+
   .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+
   .btn-sm { padding: 4px 9px; font-size: 12px; }
+
   .stat-box { padding: 16px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; }
+
   .stat-box .label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+
   .stat-box .value { font-size: 19px; font-weight: 700; margin-top: 4px; }
+
   .val-green { color: var(--success); } .val-red { color: var(--danger); } .val-blue { color: var(--primary); } .val-warn { color: var(--warn); }
+
   .excel-box { background: #eff6ff; border: 1px dashed #3b82f6; border-radius: 8px; padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  
+
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
   th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+
   th { background: #f8fafc; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
   tr:hover td { background: #f8fafc; }
 
   .num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -105,8 +159,6 @@
   .modal-card h3 { font-size: 16px; color: var(--primary); margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
 
   #toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2); display: none; z-index: 10001; }
-
- 
 
   /* --- MASAÜSTÜ: ÜSTTE ANA MENÜ + SOLDA SABİT DİKEY ALT MENÜ --- */
 
@@ -264,9 +316,7 @@
 
   }
 
- 
-
-  /* --- MOBİL & APP: ALT NAVİGASYON + TAŞMASIZ KART & EXCEL KUTULARI --- */
+   /* --- MOBİL & APP: ALT NAVİGASYON + TAŞMASIZ KART & EXCEL KUTULARI --- */
 
   @media (max-width: 768px) {
 
@@ -598,7 +648,7 @@
 
       <div class="form-group"><label>Şifre</label><input type="password" id="login-pass" required placeholder="••••••••"></div>
 
-      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Giriş Yap</button>
+      <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Giriş Yap</button>
 
       <div id="login-err" style="color:#b91c1c; font-size:12px; margin-top:10px; text-align:center;"></div>
 
@@ -612,9 +662,9 @@
 
     <form id="reset-pass-form" style="display:none;">
 
-      <div class="form-group"><label>Yeni Şifreniz</label><input type="password" id="new-pass-inp" required minlength="6" placeholder="En az 6 karakter"></div>
+      <div class="form-group"><label>Yeni Şifreniz</label><input type="password" id="new-pass-inp" required minlength="8" placeholder="En az 8 karakter"></div>
 
-      <button type="submit" class="btn btn-success" style="width:100%;">Şifreyi Güncelle</button>
+      <button type="submit" id="btn-reset-submit" class="btn btn-success" style="width:100%;">Şifreyi Güncelle</button>
 
       <div id="reset-msg" style="font-size:12px; margin-top:10px; text-align:center;"></div>
 
@@ -676,8 +726,6 @@
 
 <div id="toast"></div>
 
- 
-
 <script>
 
 (function() {
@@ -685,6 +733,9 @@
   "use strict";
 
   const TEST_MODU = false;
+
+ 
+
   const ORTAMLAR = {
 
     canli: {
@@ -713,6 +764,16 @@
 
  
 
+  const STORAGE_PREFIX = TEST_MODU ? "sb_test_" : "sb_live_";
+
+  const KEY_ACCESS = STORAGE_PREFIX + "access_token";
+
+  const KEY_REFRESH = STORAGE_PREFIX + "refresh_token";
+
+  const KEY_EMAIL = STORAGE_PREFIX + "user_email";
+
+ 
+
   if (TEST_MODU) {
 
     document.title = "[TEST] " + document.title;
@@ -725,9 +786,15 @@
 
  
 
-  let accessToken = localStorage.getItem("sb_access_token") || "";
+  let accessToken = localStorage.getItem(KEY_ACCESS) || "";
 
-  let userEmail = localStorage.getItem("sb_user_email") || "";
+  let refreshToken = localStorage.getItem(KEY_REFRESH) || "";
+
+  let userEmail = localStorage.getItem(KEY_EMAIL) || "";
+
+  let toastTimer = null;
+
+  let refreshPromise = null;
 
  
 
@@ -739,9 +806,29 @@
 
     el.style.display = "block";
 
-    setTimeout(() => { el.style.display = "none"; }, 3800);
+    if (toastTimer) clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => { el.style.display = "none"; }, 3800);
 
   };
+
+ 
+
+  function oturumuKaydet(data, fallbackEmail) {
+
+    accessToken = data.access_token || "";
+
+    refreshToken = data.refresh_token || refreshToken;
+
+    userEmail = (data.user && data.user.email) || fallbackEmail || userEmail;
+
+    localStorage.setItem(KEY_ACCESS, accessToken);
+
+    if (refreshToken) localStorage.setItem(KEY_REFRESH, refreshToken);
+
+    if (userEmail) localStorage.setItem(KEY_EMAIL, userEmail);
+
+  }
 
  
 
@@ -749,9 +836,13 @@
 
     accessToken = "";
 
-    localStorage.removeItem("sb_access_token");
+    refreshToken = "";
 
-    localStorage.removeItem("sb_user_email");
+    localStorage.removeItem(KEY_ACCESS);
+
+    localStorage.removeItem(KEY_REFRESH);
+
+    localStorage.removeItem(KEY_EMAIL);
 
     location.reload();
 
@@ -759,7 +850,92 @@
 
  
 
-  window.aptApi = async function(path, options = {}) {
+  function turkceHataMesaji(rawText, status) {
+
+    if (!rawText) {
+
+      return status === 403 ? "Bu işlem için yetkiniz bulunmuyor." : "Sunucu hatası oluştu (" + status + ").";
+
+    }
+
+    try {
+
+      const parsed = JSON.parse(rawText);
+
+      const msg = (parsed.message || parsed.error_description || parsed.msg || "").toLowerCase();
+
+      if (msg.includes("invalid login credentials")) return "E-posta adresi veya şifre hatalı.";
+
+      if (msg.includes("email not confirmed")) return "E-posta adresiniz henüz doğrulanmamış.";
+
+      if (msg.includes("row-level security") || msg.includes("permission denied")) return "Bu işlem için yetkiniz bulunmuyor.";
+
+      if (msg.includes("duplicate key")) return "Bu kayıt sistemde zaten mevcut.";
+
+      if (parsed.message) return parsed.message;
+
+    } catch (_) {}
+
+    return rawText.length > 140 ? rawText.slice(0, 140) + "..." : rawText;
+
+  }
+
+
+ 
+
+  async function tokenYenile() {
+
+    if (!refreshToken) return false;
+
+    if (refreshPromise) return refreshPromise;
+
+ 
+
+    refreshPromise = (async () => {
+
+      try {
+
+        const res = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+
+          method: "POST",
+
+          headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+
+          body: JSON.stringify({ refresh_token: refreshToken })
+
+        });
+
+        if (!res.ok) return false;
+
+        const data = await res.json();
+
+        if (!data || !data.access_token) return false;
+
+        oturumuKaydet(data);
+
+        return true;
+
+      } catch (_) {
+
+        return false;
+
+      } finally {
+
+        refreshPromise = null;
+
+      }
+
+    })();
+
+ 
+
+    return refreshPromise;
+
+  }
+
+ 
+
+  window.aptApi = async function(path, options = {}, _retried = false) {
 
     const headers = {
 
@@ -773,9 +949,35 @@
 
     };
 
-    const res = await fetch(SUPABASE_URL + path, { ...options, headers });
+ 
+
+    let res;
+
+    try {
+
+      res = await fetch(SUPABASE_URL + path, { ...options, headers });
+
+    } catch (_) {
+
+      throw new Error("İnternet bağlantınızı kontrol edin, sunucuya ulaşılamıyor.");
+
+    }
+
+ 
 
     if (res.status === 401) {
+
+      if (!_retried && refreshToken) {
+
+        const yenilendi = await tokenYenile();
+
+        if (yenilendi) {
+
+          return window.aptApi(path, options, true);
+
+        }
+
+      }
 
       cikisYap();
 
@@ -783,13 +985,17 @@
 
     }
 
+ 
+
     if (!res.ok) {
 
       const errText = await res.text();
 
-      throw new Error(errText || "Sunucu hatası veya yetkisiz işlem!");
+      throw new Error(turkceHataMesaji(errText, res.status));
 
     }
+
+ 
 
     const text = await res.text();
 
@@ -837,8 +1043,6 @@
 
         const badgeEl = btn.querySelector('.badge');
 
-        const badgeHtml = badgeEl ? badgeEl.outerHTML : '';
-
         if (badgeEl) badgeEl.remove();
 
  
@@ -847,13 +1051,43 @@
 
         const match = txt.match(/^([^\w\sÇĞİÖŞÜçğıöşü]+)\s*(.*)$/u);
 
+ 
+
+        btn.textContent = "";
+
         if (match) {
 
-          btn.innerHTML = `<span class="nav-ico">${match[1]}</span><span class="nav-lbl">${match[2]}${badgeHtml}</span>`;
+          const icoSpan = document.createElement("span");
 
-        } else if (badgeHtml) {
+          icoSpan.className = "nav-ico";
 
-          btn.innerHTML = `<span class="nav-lbl">${txt}${badgeHtml}</span>`;
+          icoSpan.textContent = match[1];
+
+          btn.appendChild(icoSpan);
+
+ 
+
+          const lblSpan = document.createElement("span");
+
+          lblSpan.className = "nav-lbl";
+
+          lblSpan.textContent = match[2];
+
+          if (badgeEl) lblSpan.appendChild(badgeEl);
+
+          btn.appendChild(lblSpan);
+
+        } else {
+
+          const lblSpan = document.createElement("span");
+
+          lblSpan.className = "nav-lbl";
+
+          lblSpan.textContent = txt;
+
+          if (badgeEl) lblSpan.appendChild(badgeEl);
+
+          btn.appendChild(lblSpan);
 
         }
 
@@ -887,9 +1121,17 @@
 
     const errEl = document.getElementById("login-err");
 
+    const submitBtn = document.getElementById("btn-login-submit");
+
+ 
+
+    submitBtn.disabled = true;
+
     errEl.style.color = "#1e3a8a";
 
     errEl.textContent = "Giriş yapılıyor...";
+
+ 
 
     try {
 
@@ -905,15 +1147,9 @@
 
       const data = await res.json();
 
-      if (!res.ok) throw new Error(data.error_description || data.msg || "Giriş başarısız.");
+      if (!res.ok) throw new Error(turkceHataMesaji(JSON.stringify(data), res.status));
 
-      accessToken = data.access_token;
-
-      userEmail = data.user.email;
-
-      localStorage.setItem("sb_access_token", accessToken);
-
-      localStorage.setItem("sb_user_email", userEmail);
+      oturumuKaydet(data, email);
 
       errEl.textContent = "";
 
@@ -923,7 +1159,11 @@
 
       errEl.style.color = "#b91c1c";
 
-      errEl.textContent = err.message;
+      errEl.textContent = err.message === "Failed to fetch" ? "İnternet bağlantınızı kontrol edin." : err.message;
+
+    } finally {
+
+      submitBtn.disabled = false;
 
     }
 
@@ -937,6 +1177,10 @@
 
     const errEl = document.getElementById("login-err");
 
+    const forgotBtn = document.getElementById("btn-forgot-pass");
+
+ 
+
     if (!email) {
 
       errEl.style.color = "#b91c1c";
@@ -949,9 +1193,19 @@
 
     }
 
+ 
+
+    forgotBtn.disabled = true;
+
     errEl.style.color = "#1e3a8a";
 
     errEl.textContent = "Şifre sıfırlama bağlantısı gönderiliyor...";
+
+ 
+
+    const sayfaAdresi = window.location.origin + window.location.pathname;
+
+ 
 
     try {
 
@@ -961,7 +1215,7 @@
 
         headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
 
-        body: JSON.stringify({ email, redirect_to: "https://github.io" })
+        body: JSON.stringify({ email, redirect_to: sayfaAdresi })
 
       });
 
@@ -975,7 +1229,11 @@
 
       errEl.style.color = "#b91c1c";
 
-      errEl.textContent = err.message;
+      errEl.textContent = err.message === "Failed to fetch" ? "İnternet bağlantınızı kontrol edin." : err.message;
+
+    } finally {
+
+      forgotBtn.disabled = false;
 
     }
 
@@ -983,29 +1241,61 @@
 
  
 
-  (function kontrolSifreKurtarmaToken() {
+  function kontrolSifreKurtarmaHash() {
 
     const hash = window.location.hash || "";
 
-    if (hash.includes("type=recovery") && hash.includes("access_token=")) {
+    if (!hash) return false;
 
-      const params = new URLSearchParams(hash.replace(/^#/, ""));
+ 
 
-      const recToken = params.get("access_token");
+    const params = new URLSearchParams(hash.replace(/^#/, ""));
 
-      if (recToken) {
+    const errCode = params.get("error_code");
 
-        document.getElementById("login-form").style.display = "none";
+    const errDesc = params.get("error_description");
 
-        document.getElementById("reset-pass-form").style.display = "block";
+ 
 
-        document.getElementById("reset-pass-form").dataset.token = recToken;
+    if (errCode || params.get("error")) {
 
-      }
+      const errEl = document.getElementById("login-err");
+
+      errEl.style.color = "#b91c1c";
+
+      errEl.textContent = errCode === "otp_expired"
+
+        ? "Şifre sıfırlama bağlantısının süresi dolmuş. Lütfen e-posta adresinizi girip yeni bağlantı isteyin."
+
+        : (errDesc || "Geçersiz şifre sıfırlama bağlantısı.");
+
+      window.history.replaceState(null, "", window.location.pathname);
+
+      return true;
 
     }
 
-  })();
+ 
+
+    if (params.get("type") === "recovery" && params.get("access_token")) {
+
+      const recToken = params.get("access_token");
+
+      document.getElementById("login-form").style.display = "none";
+
+      document.getElementById("reset-pass-form").style.display = "block";
+
+      document.getElementById("reset-pass-form").dataset.token = recToken;
+
+      return true;
+
+    }
+
+ 
+
+    return false;
+
+  }
 
  
 
@@ -1019,9 +1309,17 @@
 
     const msgEl = document.getElementById("reset-msg");
 
+    const resetBtn = document.getElementById("btn-reset-submit");
+
+ 
+
+    resetBtn.disabled = true;
+
     msgEl.style.color = "#1e3a8a";
 
     msgEl.textContent = "Şifreniz güncelleniyor...";
+
+ 
 
     try {
 
@@ -1051,6 +1349,8 @@
 
       msgEl.textContent = err.message;
 
+      resetBtn.disabled = false;
+
     }
 
   });
@@ -1073,7 +1373,9 @@
 
  
 
-  if (accessToken) {
+  const kurtarmaModu = kontrolSifreKurtarmaHash();
+
+  if (!kurtarmaModu && accessToken) {
 
     uygulamayiBaslat();
 
@@ -1086,4 +1388,3 @@
 </body>
 
 </html>
-  
