@@ -308,7 +308,94 @@
       right: 14px;
       text-align: center;
     }
-  }
+     /* --- EKSTRE BAŞLIĞI VE DAİRE SEÇİM KUTUSU MOBİL HİZALAMASI --- */
+    #sub-rap-ekstre .card-header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    #sub-rap-ekstre .card-header > div {
+      flex-direction: column;
+      align-items: stretch !important;
+      width: 100%;
+    }
+    #sub-rap-ekstre #eks-daire,
+    #sub-rap-ekstre #btn-eks-tum {
+      width: 100% !important;
+    }
+
+    /* --- GENİŞ TABLOLAR İÇİN MOBİL KART DÖNÜŞÜMÜ (MOBILE CARD STACK) --- */
+    .mob-card-table thead {
+      display: none;
+    }
+    .mob-card-table,
+    .mob-card-table tbody,
+    .mob-card-table tr,
+    .mob-card-table td {
+      display: block;
+      width: 100% !important;
+    }
+    .mob-card-table tr {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .mob-card-table td {
+      position: static !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      border-bottom: 1px dashed #e2e8f0;
+      padding: 7px 0 !important;
+      text-align: left !important;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mob-card-table td:last-child {
+      border-bottom: none;
+      padding-bottom: 0 !important;
+    }
+    .mob-card-table td[data-label]::before {
+      content: attr(data-label);
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    /* Tek satırlık boş mesaj hücreleri bozulmasın */
+    .mob-card-table td[colspan] {
+      display: block;
+      text-align: center !important;
+      border-bottom: none;
+    }
+    .mob-card-table td[colspan]::before {
+      display: none;
+    }
+    /* Sicil tablosunda Daire No + Yetki üst başlık gibi görünsün */
+    .mob-card-table tr td:first-child {
+      background: #eff6ff !important;
+      color: #1e3a8a;
+      padding: 8px 10px !important;
+      border-radius: 6px;
+      border-bottom: none;
+      margin-bottom: 6px;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+    }
+    .mob-card-table tr td:first-child::before {
+      display: none;
+    }
+    .mob-card-table td .btn {
+      width: 100%;
+      margin-top: 4px;
+    }
+ }
 
   @media print {
     header, nav, .sub-nav, .no-print { display: none !important; }
